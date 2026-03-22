@@ -1,0 +1,301 @@
+/** pages/cooking/cooking.wxss **/
+
+.cooking-page {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 进度条 */
+.progress-bar {
+  height: 8rpx;
+  background: rgba(255,255,255,0.3);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+/* 主容器 */
+.cooking-container {
+  flex: 1;
+  padding: 30rpx;
+  overflow-y: auto;
+}
+
+/* 步骤指示器 */
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.step-count {
+  font-size: 28rpx;
+  color: var(--gray);
+}
+
+.step-dots {
+  display: flex;
+  gap: 12rpx;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--light-gray);
+}
+
+.dot.active {
+  background: var(--primary);
+  width: 32rpx;
+  border-radius: 8rpx;
+}
+
+.dot.completed {
+  background: var(--secondary);
+}
+
+/* 步骤卡片 */
+.step-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 50rpx 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.step-number-large {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  font-weight: 700;
+  margin: 0 auto 40rpx;
+  box-shadow: 0 8rpx 30rpx rgba(255, 107, 107, 0.4);
+}
+
+.step-text-large {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.step-image {
+  width: 100%;
+  height: 400rpx;
+  border-radius: var(--radius-md);
+  margin-top: 30rpx;
+}
+
+/* 计时器 */
+.timer-section {
+  background: linear-gradient(135deg, var(--secondary), #3DBDB5);
+  border-radius: var(--radius-md);
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.timer-display {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.timer-display::before {
+  content: '⏱️';
+  font-size: 40rpx;
+}
+
+.timer-text {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--white);
+  font-family: 'Courier New', monospace;
+}
+
+.timer-btn {
+  padding: 16rpx 30rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: var(--radius-sm);
+  font-size: 26rpx;
+  color: var(--white);
+}
+
+/* 食材面板 */
+.ingredients-panel {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.panel-arrow {
+  font-size: 24rpx;
+  color: var(--gray);
+}
+
+.panel-content {
+  padding: 0 30rpx 30rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.mini-ingredient {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 12rpx 20rpx;
+  background: var(--bg);
+  border-radius: 100rpx;
+  font-size: 24rpx;
+  color: var(--dark);
+}
+
+.mini-ingredient .quantity {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 底部控制栏 */
+.control-bar {
+  background: var(--white);
+  padding: 20rpx 30rpx calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05);
+}
+
+.control-left {
+  display: flex;
+  gap: 40rpx;
+}
+
+.control-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.btn-icon {
+  font-size: 40rpx;
+}
+
+.btn-label {
+  font-size: 22rpx;
+  color: var(--gray);
+}
+
+.control-right {
+  display: flex;
+  gap: 20rpx;
+}
+
+.nav-btn {
+  padding: 24rpx 40rpx;
+  border-radius: var(--radius-sm);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.nav-btn.prev {
+  background: var(--bg);
+  color: var(--dark);
+}
+
+.nav-btn.next {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: var(--white);
+}
+
+.nav-btn.disabled {
+  opacity: 0.3;
+}
+
+/* 计时器弹窗 */
+.timer-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 60rpx;
+}
+
+.timer-picker {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  padding: 40rpx;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.time-option {
+  padding: 30rpx 20rpx;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--dark);
+  font-weight: 500;
+}
+
+.time-option:active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.picker-cancel {
+  padding: 24rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--gray);
+}

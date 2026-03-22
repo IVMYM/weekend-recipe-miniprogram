@@ -1,0 +1,56 @@
+<!-- pages/recipe/recipe.wxml -->
+<view class="container"
+  
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}"
+    <view class="loading"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 结果列表 -->
+  <view wx:if="{{!loading}}"
+    <view class="result-header" wx:if="{{keyword}}"
+      <text class="result-count">找到 {{results.length}} 个相关食谱</text>
+    </view>
+
+    <view class="recipe-list"
+      <view 
+        wx:for="{{results}}" 
+        wx:key="id"
+        class="recipe-card"
+        bindtap="onRecipeTap"
+        data-id="{{item.id}}"
+      
+        <image class="recipe-img" src="{{item.image}}" mode="aspectFill" />
+        
+        <view class="recipe-info"
+          <text class="recipe-title">{{item.title}}</text>
+          
+          <view class="recipe-tags"
+            <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag"
+              {{tag}}
+            </text>
+          </view>
+
+          <view class="recipe-meta"
+            <text>⏱️ {{item.time}}</text>
+            <text>🔥 {{item.calories}}卡</text>
+            <text>⭐ {{item.rating}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{results.length === 0}}"
+      <text class="empty-icon">🔍</text>
+      
+      <text class="empty-title" wx:if="{{keyword}}"
+        未找到 "{{keyword}}" 相关食谱</text>
+      <text class="empty-title" wx:else
+        暂无食谱</text>
+      
+      <text class="empty-desc">试试其他关键词吧</text>
+    </view>
+  </view>
+</view>

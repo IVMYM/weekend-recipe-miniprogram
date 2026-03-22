@@ -1,0 +1,155 @@
+<!-- pages/fridge/fridge.wxml -->
+<view class="container">
+  
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">🧊 我的冰箱</text>
+    
+    <view class="header-actions">
+      <text wx:if="{{items.length > 0}}" class="clear-btn" bindtap="onClearAll">清空</text>
+      <view class="add-btn" bindtap="onShowAddModal">+</view>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view 
+    wx:if="{{items.length > 0}}"
+    class="category-scroll" 
+    scroll-x 
+    enhanced 
+    show-scrollbar="{{false}}"
+  >
+    <view 
+      wx:for="{{categories}}" 
+      wx:key="*this"
+      class="category-pill {{currentCategory === item ? 'active' : ''}}"
+      bindtap="onCategoryTap"
+      data-category="{{item}}"
+    >
+      {{item}}
+    </view>
+  </scroll-view>
+
+  <!-- 食材列表 -->
+  <view class="items-section" wx:if="{{items.length > 0}}">
+    
+    <view class="items-grid">
+      <view 
+        wx:for="{{items}}" 
+        wx:key="id"
+        class="item-card"
+        wx:if="{{currentCategory === '全部' || item.category === currentCategory}}"
+      >
+        <view class="item-header">
+          <text class="item-category">{{item.category}}</text>
+          <text class="item-delete" bindtap="onDeleteItem" data-id="{{item.id}}">✕</text>
+        </view>
+        
+        <text class="item-name">{{item.name}}</text>
+        
+        <view class="item-quantity-control">
+          <view 
+            class="qty-btn minus"
+            bindtap="onUpdateQuantity"
+            data-id="{{item.id}}"
+            data-delta="-1"
+          >−</view>
+          
+          <text class="qty-value">{{item.quantity}}{{item.unit}}</text>
+          
+          <view 
+            class="qty-btn plus"
+            bindtap="onUpdateQuantity"
+            data-id="{{item.id}}"
+            data-delta="1"
+          >+</view>
+        </view>
+        
+        <text class="item-date">添加于 {{item.addedAt.substring(5, 10)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{items.length === 0}}">
+    <text class="empty-icon">🧊</text>
+    <text class="empty-title">冰箱还是空的</text>
+    <text class="empty-desc">添加食材，获取个性化食谱推荐</text>
+    <view class="btn btn-primary" bindtap="onShowAddModal">添加食材</view>
+  </view>
+
+  <!-- 推荐食谱 -->
+  <view class="recommendation-section" wx:if="{{recommendedRecipes.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">🎯 用这些食材可以做</text>
+      <text class="match-count">{{recommendedRecipes.length}}道推荐</text>
+    </view>
+
+    <view class="recipe-grid">
+      <view 
+        wx:for="{{recommendedRecipes}}" 
+        wx:key="id"
+        class="recipe-card"
+        bindtap="onRecipeTap"
+        data-id="{{item.id}}"
+      >
+        <image class="recipe-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="recipe-overlay">
+          <text class="recipe-title">{{item.title}}</text>
+          <view class="recipe-meta">
+            <text>⏱️ {{item.time}}</text>
+            <text>⭐ {{item.rating}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加食材弹窗 -->
+  <view class="modal" wx:if="{{showAddModal}}" bindtap="onHideAddModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">添加食材</text>
+        <view class="modal-close" bindtap="onHideAddModal">✕</view>
+      </view>
+
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">食材名称</text>
+          <input 
+            class="form-input"
+            placeholder="例如：番茄、鸡蛋..."
+            value="{{newItemName}}"
+            bindinput="onItemNameInput"
+            focus
+          />
+        </view>
+
+        <view class="form-row">
+          <view class="form-group half">
+            <text class="form-label">数量</text>
+            <input 
+              class="form-input"
+              type="number"
+              placeholder="1"
+              value="{{newItemQuantity}}"
+              bindinput="onQuantityInput"
+            />
+          </view>
+
+          <view class="form-group half">
+            <text class="form-label">单位</text>
+            <picker bindchange="onUnitChange" value="0" range="{{units}}">
+              <view class="form-input picker">{{newItemUnit}} ▼</view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <view class="btn btn-outline" bindtap="onHideAddModal">取消</view>
+        <view class="btn btn-primary" bindtap="onAddItem">添加</view>
+      </view>
+    </view>
+  </view>
+</view>

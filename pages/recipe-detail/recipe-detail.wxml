@@ -1,0 +1,160 @@
+<!-- pages/recipe-detail/recipe-detail.wxml -->
+<view class="recipe-detail" wx:if="{{recipe}}">
+  
+  <!-- 顶部大图 -->
+  <view class="hero-image">
+    <image src="{{recipe.image}}" mode="aspectFill" bindtap="onPreviewImage" />
+    
+    <view class="image-overlay">
+      <view class="difficulty-badge" style="background: {{recipe.difficultyColor}}">
+        {{recipe.difficulty}}
+      </view>
+      
+      <view class="favorite-btn {{isFavorited ? 'active' : ''}}" bindtap="onToggleFavorite">
+        {{isFavorited ? '❤️' : '🤍'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="container">
+    
+    <!-- 标题区 -->
+    <view class="title-section">
+      <text class="recipe-title">{{recipe.title}}</text>
+      <view class="recipe-tags">
+        <text 
+          wx:for="{{recipe.tags}}" 
+          wx:for-item="tag"
+          wx:key="*this"
+          class="tag tag-primary"
+        >{{tag}}</text>
+      </view>
+      
+      <text class="recipe-desc">{{recipe.description}}</text>
+
+      <view class="recipe-stats">
+        <view class="stat">
+          <text class="stat-icon">⏱️</text>
+          <text class="stat-value">{{recipe.time}}</text>
+        </view>
+        
+        <view class="stat">
+          <text class="stat-icon">🔥</text>
+          <text class="stat-value">{{recipe.calories}}卡</text>
+        </view>
+        
+        <view class="stat">
+          <text class="stat-icon">⭐</text>
+          <text class="stat-value">{{recipe.rating}} ({{recipe.reviews}}评)</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 食材清单 -->
+    <view class="ingredients-section card">
+      <view class="section-title">🥘 食材清单</text>
+      
+      <view class="ingredients-list">
+        <view 
+          wx:for="{{recipe.ingredients}}" 
+          wx:key="name"
+          class="ingredient-item"
+        >
+          <view class="ingredient-left">
+            <view class="ingredient-dot"></view>
+            <text class="ingredient-name">{{item.name}}</text>
+          </view>
+          
+          <text class="ingredient-quantity">{{item.quantity}}{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 烹饪步骤 -->
+    <view class="steps-section card">
+      <view class="section-title">👨‍🍳 烹饪步骤</text>
+      
+      <view class="steps-list">
+        <view 
+          wx:for="{{recipe.steps}}" 
+          wx:key="order"
+          class="step-item"
+          bindtap="onStepTap"
+          data-index="{{index}}"
+        >
+          <view class="step-number">{{item.order}}</view>
+          
+          <view class="step-content">
+            <text class="step-text">{{item.text}}</text>
+          </view>
+          
+          <view class="step-arrow">→</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 小贴士 -->
+    <view class="tips-section card" wx:if="{{recipe.tips}}">
+      <view class="section-title">💡 烹饪小贴士</text>
+      <text class="tips-text">{{recipe.tips}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="share-btn" bindtap="onShare">
+      <text class="btn-icon">📤</text>
+      <text class="btn-text">分享</text>
+    </view>
+    
+    <view class="start-btn" bindtap="onStartCooking">
+      🍳 开始烹饪
+    </view>
+  </view>
+
+  <!-- 步骤详情弹窗 -->
+  <view class="step-modal" wx:if="{{showStepDetail}}" bindtap="onCloseStepModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">步骤 {{recipe.steps[currentStep].order}}/{{recipe.steps.length}}</text>
+        
+        <view class="modal-close" bindtap="onCloseStepModal">✕</view>
+      </view>
+
+      <view class="modal-body">
+        <image 
+          wx:if="{{recipe.steps[currentStep].image}}"
+          class="step-image" 
+          src="{{recipe.steps[currentStep].image}}"
+          mode="aspectFill"
+        />
+        
+        <text class="step-detail-text">{{recipe.steps[currentStep].text}}</text>
+      </view>
+
+      <view class="modal-footer">
+        <view 
+          class="nav-btn {{currentStep === 0 ? 'disabled' : ''}}"
+          bindtap="onPrevStep"
+        >
+          ← 上一步
+        </view>
+        
+        <view class="step-indicator">
+          <view 
+            wx:for="{{recipe.steps}}"
+            wx:key="order"
+            class="indicator-dot {{index === currentStep ? 'active' : ''}}"
+          />
+        </view>
+        
+        <view 
+          class="nav-btn {{currentStep === recipe.steps.length - 1 ? 'disabled' : ''}}"
+          bindtap="onNextStep"
+        >
+          下一步 →
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

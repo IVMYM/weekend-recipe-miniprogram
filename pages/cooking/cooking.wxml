@@ -1,0 +1,126 @@
+<!-- pages/cooking/cooking.wxml -->
+<view class="cooking-page" wx:if="{{recipe}}">
+  
+  <!-- 进度条 -->
+  <view class="progress-bar">
+    <view 
+      class="progress-fill" 
+      style="width: {{((currentStep + 1) / recipe.steps.length) * 100}}%"
+    />
+  </view>
+
+  <view class="cooking-container">
+    
+    <!-- 步骤指示器 -->
+    <view class="step-indicator">
+      <text class="step-count">步骤 {{currentStep + 1}} / {{recipe.steps.length}}</text>
+      
+      <view class="step-dots">
+        <view 
+          wx:for="{{recipe.steps}}"
+          wx:key="order"
+          class="dot {{index === currentStep ? 'active' : ''}} {{index < currentStep ? 'completed' : ''}}"
+        />
+      </view>
+    </view>
+
+    <!-- 当前步骤卡片 -->
+    <view class="step-card">
+      <view class="step-number-large">{{currentStep + 1}}</view>
+      
+      <text class="step-text-large">{{recipe.steps[currentStep].text}}</text>
+
+      <!-- 步骤图片 -->
+      <image 
+        wx:if="{{recipe.steps[currentStep].image}}"
+        class="step-image"
+        src="{{recipe.steps[currentStep].image}}"
+        mode="aspectFill"
+      />
+    </view>
+
+    <!-- 计时器 -->
+    <view class="timer-section" wx:if="{{timerRunning}}">
+      <view class="timer-display">
+        <text class="timer-text">{{formatTime(timerSeconds)}}</text>
+      </view>
+      
+      <view class="timer-btn stop" bindtap="stopTimer">停止</view>
+    </view>
+
+    <!-- 食材清单折叠面板 -->
+    <view class="ingredients-panel">
+      <view class="panel-header" bindtap="toggleIngredients">
+        <text>🥘 所需食材</text>
+        <text class="panel-arrow">▼</text>
+      </view>
+      
+      <view class="panel-content">
+        <view 
+          wx:for="{{recipe.ingredients}}"
+          wx:key="name"
+          class="mini-ingredient"
+        >
+          <text>{{item.name}}</text>
+          <text class="quantity">{{item.quantity}}{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 底部控制栏 -->
+  <view class="control-bar">
+    
+    <view class="control-left">
+      <view class="control-btn" bindtap="onExit">
+        <text class="btn-icon">✕</text>
+        <text class="btn-label">退出</text>
+      </view>
+      
+      <view class="control-btn" bindtap="onRepeat">
+        <text class="btn-icon">🔊</text>
+        <text class="btn-label">重播</text>
+      </view>
+      
+      <view class="control-btn" bindtap="onShowTimer">
+        <text class="btn-icon">⏱️</text>
+        <text class="btn-label">计时</text>
+      </view>
+    </view>
+
+    <view class="control-right">
+      <view 
+        class="nav-btn prev {{currentStep === 0 ? 'disabled' : ''}}"
+        bindtap="onPrevStep"
+      >
+        ← 上一步
+      </view>
+      
+      <view class="nav-btn next" bindtap="onNextStep">
+        {{currentStep === recipe.steps.length - 1 ? '完成' : '下一步'}} →
+      </view>
+    </view>
+  </view>
+
+  <!-- 计时器选择弹窗 -->
+  <view class="timer-modal" wx:if="{{showTimerPicker}}" bindtap="onHideTimer">
+    <view class="timer-picker" catchtap="stopPropagation">
+      <view class="picker-title">选择计时时间</view>
+      
+      <view class="time-grid">
+        <view 
+          wx:for="{{presetTimes}}"
+          wx:key="*this"
+          class="time-option"
+          bindtap="onStartTimer"
+          data-minutes="{{item}}"
+        >
+          {{item}}分钟
+        </view>
+      </view>
+      
+      <view class="picker-cancel" bindtap="onHideTimer">取消</view>
+    </view>
+  </view>
+</view>

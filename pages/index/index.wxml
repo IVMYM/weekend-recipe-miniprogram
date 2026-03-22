@@ -1,0 +1,129 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 头部问候 -->
+  <view class="header" wx:if="{{isLoggedIn}}">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" />
+    <view class="greeting-text">
+      <text class="greeting">{{greeting}}</text>
+      <text class="nickname">{{userInfo.nickName}}</text>
+    </view>
+  </view>
+
+  <view class="header" wx:else bindtap="onLogin">
+    <view class="avatar-placeholder">👤</view>
+    <view class="greeting-text">
+      <text class="greeting">{{greeting}}</text>
+      <text class="login-tip">点击登录，开启美食之旅 →</text>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <input 
+      class="search-input" 
+      placeholder="搜索食谱、食材..." 
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+      bindconfirm="onSearch"
+    />
+    <view class="search-btn" bindtap="onSearch">
+      🔍
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <scroll-view class="category-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view 
+      wx:for="{{categories}}" 
+      wx:key="*this"
+      class="category-tag {{currentCategory === item ? 'active' : ''}}"
+      bindtap="onCategoryTap"
+      data-category="{{item}}"
+    >
+      {{item}}
+    </view>
+  </scroll-view>
+
+  <!-- 智能推荐（根据冰箱食材） -->
+  <view class="section" wx:if="{{recommendedRecipes.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">🎯 为你推荐</text>
+      <text class="section-more" bindtap="onViewAllRecommended">查看全部 →</text>
+    </view>
+    
+    <scroll-view class="recipe-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view 
+        wx:for="{{recommendedRecipes}}" 
+        wx:key="id"
+        class="recipe-card-small"
+        bindtap="onRecipeTap"
+        data-id="{{item.id}}"
+      >
+        <image class="recipe-img" src="{{item.image}}" mode="aspectFill" />
+        <view class="recipe-info">
+          <text class="recipe-title">{{item.title}}</text>
+          <view class="recipe-meta">
+            <text class="recipe-time">⏱️ {{item.time}}</text>
+            <text class="recipe-difficulty" style="color: {{item.difficultyColor}}">{{item.difficulty}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 食谱列表 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">📖 {{currentCategory}}食谱</text>
+    </view>
+
+    <view class="recipe-list">
+      <view 
+        wx:for="{{recipes}}" 
+        wx:key="id"
+        class="recipe-card"
+        bindtap="onRecipeTap"
+        data-id="{{item.id}}"
+        hover-class="card-hover"
+      >
+        <image class="recipe-img-large" src="{{item.image}}" mode="aspectFill" />
+        
+        <view class="recipe-content">
+          <view class="recipe-tags">
+            <text 
+              wx:for="{{item.tags}}" 
+              wx:for-item="tag"
+              wx:key="*this"
+              class="tag tag-primary"
+            >{{tag}}</text>
+          </view>
+
+          <text class="recipe-title-large">{{item.title}}</text>
+          <text class="recipe-desc">{{item.description}}</text>
+
+          <view class="recipe-footer">
+            <view class="recipe-stats">
+              <text class="stat-item">⏱️ {{item.time}}</text>
+              <text class="stat-item">🔥 {{item.calories}}卡</text>
+              <text class="stat-item">⭐ {{item.rating}}</text>
+            </view>
+            
+            <view 
+              class="difficulty-badge" 
+              style="background: {{item.difficultyColor}}"
+            >
+              {{item.difficulty}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{recipes.length === 0}}">
+      <text class="empty-icon">🍳</text>
+      <text class="empty-text">暂无{{currentCategory}}食谱</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,61 @@
+<!-- pages/history/history.wxml -->
+<view class="container"
+    
+  <!-- 页面标题 -->
+  <view class="page-header"
+    <text class="page-title">📜 浏览历史</text>
+    
+    <text 
+      wx:if="{{history.length > 0}}"
+      class="clear-btn"
+      bindtap="onClearAll"
+      
+      清空</text>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <view class="history-list" wx:if="{{history.length > 0}}"
+    <view 
+      wx:for="{{groupedHistory}}"
+      wx:key="date"
+      class="history-group"
+    
+      <text class="group-date"
+        {{formatDate(item.date)}}
+      </text>
+
+      <view class="group-items"
+        <view 
+          wx:for="{{item.items}}"
+          wx:for-item="recipe"
+          wx:key="id"
+          class="history-item"
+          bindtap="onRecipeTap"
+          data-id="{{recipe.id}}"
+        
+          <image class="item-thumb" src="{{recipe.image}}" mode="aspectFill" />
+          
+          <view class="item-info"
+            <text class="item-title">{{recipe.title}}</text>
+            
+            <view class="item-meta"
+              <text>⏱️ {{recipe.time}}</text>
+              <text>⭐ {{recipe.rating}}</text>
+            </view>
+          </view>
+          
+          <text class="item-arrow"
+003e→</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{history.length === 0}}"
+    <text class="empty-icon">📜</text>
+    <text class="empty-title">还没有浏览记录</text>
+    <text class="empty-desc">去探索更多美味食谱吧</text>
+    <view class="btn btn-primary" bindtap="onBrowse">去逛逛</view>
+  </view>
+</view>

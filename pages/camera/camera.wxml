@@ -1,0 +1,125 @@
+<!-- pages/camera/camera.wxml -->
+<view class="camera-page">
+  
+  <!-- 相机预览 -->
+  <view class="camera-container" wx:if="{{!tempImagePath && !showResult}}">
+    <camera 
+      wx:if="{{cameraReady}}"
+      class="camera" 
+      device-position="back" 
+      flash="auto"
+      resolution="high"
+      binderror="onCameraError"
+    />
+
+    <view class="camera-overlay">
+      <view class="camera-frame">
+        <view class="corner top-left"></view>
+        <view class="corner top-right"></view>
+        <view class="corner bottom-left"></view>
+        <view class="corner bottom-right"></view>
+        
+        <text class="frame-text">将食材放入框内</text>
+      </view>
+
+      <view class="camera-controls">
+        <view class="album-btn" bindtap="onChooseFromAlbum">
+          <text>相册</text>
+        </view>
+
+        <view class="shutter-btn" bindtap="onTakePhoto">
+          <view class="shutter-inner"></view>
+        </view>
+
+        <view class="spacer"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 照片预览 -->
+  <view class="preview-container" wx:if="{{tempImagePath && !showResult}}">
+    <image class="preview-image" src="{{tempImagePath}}" mode="aspectFit" />
+
+    <view class="preview-overlay" wx:if="{{isRecognizing}}">
+      <view class="recognizing-animation">
+        <view class="scan-line"></view>
+      </view>
+      
+      <text class="recognizing-text">🔍 AI正在识别食材...⏳</text>
+    </view>
+
+    <view class="preview-controls" wx:if="{{!isRecognizing}}">
+      <view class="preview-btn cancel" bindtap="onRetake">重拍</view>
+    </view>
+  </view>
+
+  <!-- 识别结果 -->
+  <view class="result-container" wx:if="{{showResult}}">
+    <view class="result-header">
+      <view class="header-left">
+        <text class="result-title">识别结果</text>
+        <text class="result-count">{{recognizedItems.length}}种食材</text>
+      </view>
+      
+      <view class="add-manual-btn" bindtap="onAddItemManually">+ 手动添加</view>
+    </view>
+
+    <image class="result-image" src="{{tempImagePath}}" mode="aspectFill" />
+
+    <view class="result-list">
+      <view 
+        wx:for="{{recognizedItems}}" 
+        wx:key="name"
+        class="result-item"
+      >
+        <view class="item-info">
+          <view class="item-main">
+            <text class="item-name">{{item.name}}</text>
+            <view class="confidence-badge">
+              {{(item.confidence * 100).toFixed(0)}}%
+            </view>
+          </view>
+          
+          <text class="item-category">{{item.category}}</text>
+        </view>
+
+        <view class="item-controls">
+          <view 
+            class="qty-btn"
+            bindtap="onAdjustQuantity"
+            data-index="{{index}}"
+            data-delta="-1"
+          >−</view>
+          
+          <text class="qty-value">{{item.quantity}}{{item.unit}}</text>
+          
+          <view 
+            class="qty-btn"
+            bindtap="onAdjustQuantity"
+            data-index="{{index}}"
+            data-delta="1"
+          >+</view>
+          
+          <view 
+            class="delete-btn"
+            bindtap="onRemoveItem"
+            data-index="{{index}}"
+          >🗑️</view>
+        </view>
+      </view>
+
+      <view class="empty-result" wx:if="{{recognizedItems.length === 0}}">
+        <text>未识别到食材，请重试或手动添加</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{showResult}}">
+    <view class="action-btn secondary" bindtap="onRetake">重拍</view>
+    
+    <view class="action-btn primary {{recognizedItems.length === 0 ? 'disabled' : ''}}" bindtap="onConfirmAdd">
+      添加到冰箱 ({{recognizedItems.length}})
+    </view>
+  </view>
+</view>
